@@ -1,0 +1,66 @@
+=== KIEM THU TRUOC KHI SUA (MUC 4.1) ===
+Lenh: Chay server/index.js va gui lan luot cac yeu cau loi, kiem tra /api/health sau moi lan.
+
+=== Case 1: Đặt lịch (POST /api/bookings) | Sai dạng | body="{bad" ===
+Response: Không trả lời (ECONNRESET)
+Alive: false
+Server stderr:
+(node:10232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+SyntaxError: Expected property name or '}' in JSON at position 1
+
+=== Case 2: Đặt lịch (POST /api/bookings) | Để trống | body="" ===
+Response: Không trả lời (ECONNRESET)
+Alive: false
+Server stderr:
+(node:10612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+
+=== Case 3: Đặt lịch (POST /api/bookings) | null | body="null" ===
+Response: Không trả lời (ECONNRESET)
+Alive: false
+Server stderr:
+(node:11932) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///d:/CNTT/ADSD/homework-session-13-bank/ex02/app/server/index.js:112
+      roomId,
+      ^
+TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+
+=== Case 4: Đặt lịch (POST /api/bookings) | Thiếu trường | body="{}" ===
+Response: 400 {"error":"Thông tin chưa hợp lệ"}
+Alive: true
+
+=== Case 5: Hủy lịch (PATCH /api/bookings/1/cancel) | Sai dạng | body="{bad" ===
+Response: Không trả lời (ECONNRESET)
+Alive: false
+Server stderr:
+(node:19528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+SyntaxError: Expected property name or '}' in JSON at position 1
+
+=== Case 6: Hủy lịch (PATCH /api/bookings/1/cancel) | Để trống | body="" ===
+Response: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive: true
+
+=== Case 7: Hủy lịch (PATCH /api/bookings/1/cancel) | null | body="null" ===
+Response: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Alive: true
+
+=== Case 8: Hủy lịch (PATCH /api/bookings/1/cancel) | Thiếu trường | body="{}" ===
+Response: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Alive: true
+
+=== Case 9: Đổi giờ (PATCH /api/bookings/1/reschedule) | Sai dạng | body="{bad" ===
+Response: 400 {"error":"Dữ liệu không hợp lệ"}
+Alive: true

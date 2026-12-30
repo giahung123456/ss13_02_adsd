@@ -1,0 +1,44 @@
+=== CHAY TEST TRUOC KHI SUA (TDD - TEST TRUOT TRUOC) ===
+$ npm test
+
+> test
+> node --test
+
+# Subtest: Booking API safety
+    ok 1 - rejects a title made of spaces only
+    ok 2 - rejects a date that does not exist
+    ok 3 - rejects a room that does not exist
+    ok 4 - moves a booking to a free time
+    ok 5 - refuses to move a booking onto another one
+    not ok 6 - rejects malformed, empty, null, non-object, and incomplete JSON on POST /api/bookings without crashing
+      ---
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      ...
+    not ok 7 - rejects malformed, null, non-object, and invalid scope JSON on cancel without crashing
+      ---
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      ...
+    not ok 8 - rejects malformed, empty, null, non-object, and incomplete JSON on reschedule without crashing
+      ---
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      ...
+    1..8
+not ok 3 - Booking API safety
+
+1..3
+# tests 29
+# suites 3
+# pass 26
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0

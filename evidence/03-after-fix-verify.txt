@@ -1,0 +1,30 @@
+=== KIEM THU LAI SAU KHI SUA (MUC 4.3) ===
+Gui lien tiep 9 yeu cau loi vao CUNG MOT tien trinh server dang chay, kiem tra /api/health sau moi lan:
+
+Case 1 | Đặt lịch (POST /api/bookings) | Sai dạng | body="{bad" => 400 {"error":"Dữ liệu JSON không hợp lệ"} | health=200
+Case 2 | Đặt lịch (POST /api/bookings) | Để trống | body="" => 400 {"error":"Dữ liệu gửi lên không được để trống"} | health=200
+Case 3 | Đặt lịch (POST /api/bookings) | null | body="null" => 400 {"error":"Dữ liệu gửi lên phải là đối tượng JSON hợp lệ"} | health=200
+Case 4 | Đặt lịch (POST /api/bookings) | Thiếu trường | body="{}" => 400 {"error":"Thông tin chưa hợp lệ"} | health=200
+Case 5 | Hủy lịch (PATCH /api/bookings/1/cancel) | Sai dạng | body="{bad" => 400 {"error":"Dữ liệu JSON không hợp lệ"} | health=200
+Case 6 | Hủy lịch (PATCH /api/bookings/1/cancel) | Để trống | body="" => 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | health=200
+Case 7 | Hủy lịch (PATCH /api/bookings/1/cancel) | null | body="null" => 400 {"error":"Dữ liệu gửi lên phải là đối tượng JSON hợp lệ"} | health=200
+Case 8 | Hủy lịch (PATCH /api/bookings/1/cancel) | Thiếu trường | body="{}" => 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]} | health=200
+Case 9 | Đổi giờ (PATCH /api/bookings/1/reschedule) | Sai dạng | body="{bad" => 400 {"error":"Dữ liệu JSON không hợp lệ"} | health=200
+
+=== CHAY BO TEST TU DONG SAU KHI SUA ===
+$ npm test
+
+> test
+> node --test
+
+ok 1 - Booking API (14/14)
+ok 2 - date helpers (7/7)
+ok 3 - Booking API safety (8/8)
+1..3
+# tests 29
+# suites 3
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
